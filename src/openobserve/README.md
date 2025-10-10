@@ -2,79 +2,39 @@
 
 A modular Docker Compose configuration system for OpenObserve observability platform with support for multiple environments and simplified configuration.
 
-## 🏗️ Project Structure
-
-```sh
-src/openobserve/
-├── components/                              # Source compose components
-│   ├── base/                               # Base components
-│   │   ├── docker-compose.yml              # Main OpenObserve service
-│   │   └── .env.example                    # Base environment variables
-│   ├── environments/                       # Environment components
-│   │   ├── devcontainer/
-│   │   │   └── docker-compose.yml          # DevContainer environment
-│   │   ├── forwarding/
-│   │   │   └── docker-compose.yml          # Development with port forwarding
-│   │   ├── letsencrypt/
-│   │   │   ├── docker-compose.yml          # Let's Encrypt SSL
-│   │   │   └── .env.example                # Let's Encrypt variables
-│   │   └── step-ca/
-│   │       ├── docker-compose.yml          # Step CA SSL
-│   │       └── .env.example                # Step CA variables
-│   └── extensions/                         # Extension components
-│       └── step-ca-trust/                  # Step CA trust extension
-│           ├── docker-compose.yml          # Step CA trust configuration
-│           └── .env.example                # Step CA trust variables
-├── build/                        # Generated configurations (auto-generated)
-│   ├── devcontainer/
-│   │   ├── base/                 # DevContainer + base
-│   │   └── step-ca-trust/        # DevContainer + step-ca-trust
-│   ├── forwarding/
-│   │   ├── base/                 # Development + base
-│   │   └── step-ca-trust/        # Development + step-ca-trust
-│   ├── letsencrypt/
-│   │   ├── base/                 # Let's Encrypt + base
-│   │   └── step-ca-trust/        # Let's Encrypt + step-ca-trust
-│   └── step-ca/
-│       ├── base/                 # Step CA + base
-│       └── step-ca-trust/        # Step CA + step-ca-trust
-├── build.sh                      # Build script
-└── README.md                     # This file
-```
-
 ## 🚀 Quick Start
 
 ### 1. Build Configurations
 
-Run the build script to generate all possible combinations:
+Generate all deployment configurations using stackbuilder:
 
 ```bash
-./build.sh
+sb build
 ```
 
-This will create all combinations in the `build/` directory.
+This creates ready-to-use Docker Compose configurations in the `build/` directory from source components in `components/`.
 
 ### 2. Choose Your Configuration
 
-Navigate to the desired configuration directory:
+Navigate to your desired configuration:
 
 ```bash
-# For development with port forwarding
-cd build/forwarding/base/
+# Development with port forwarding
+cd build/forwarding/
 
-# For DevContainer environment
-cd build/devcontainer/base/
+# DevContainer environment  
+cd build/devcontainer/
 
-# For production with Let's Encrypt SSL
-cd build/letsencrypt/base/
+# Production with Let's Encrypt SSL
+cd build/letsencrypt/
 
-# For production with Step CA SSL
+# Production with Step CA SSL
 cd build/step-ca/base/
 ```
 
 ### 3. Configure Environment
 
-Copy and edit the environment file:
+Copy and customize the environment file:
 
 ```bash
 cp .env.example .env
@@ -86,10 +46,15 @@ cp .env.example .env
 Start the services:
 
 ```bash
-docker-compose up -d
+docker compose up --build -d
 ```
 
 Access: `http://localhost:5080` (for forwarding mode)
+
+## 📁 Directory Structure
+
+- **`build/`** - Final Docker Compose configurations ready for deployment
+- **`components/`** - Source components that are combined by stackbuilder to create final configurations
 
 ## 🔧 Available Configurations
 
@@ -103,22 +68,6 @@ Access: `http://localhost:5080` (for forwarding mode)
 ### Extensions
 
 - **step-ca-trust**: Adds Step CA trust configuration for secure certificate handling
-
-### Available Configurations
-
-**Base configurations:**
-
-- `devcontainer/base` - DevContainer development setup
-- `forwarding/base` - Development with port forwarding
-- `letsencrypt/base` - Production with Let's Encrypt SSL
-- `step-ca/base` - Production with Step CA SSL
-
-**With extensions:**
-
-- `devcontainer/step-ca-trust` - DevContainer with Step CA trust
-- `forwarding/step-ca-trust` - Development with Step CA trust
-- `letsencrypt/step-ca-trust` - Let's Encrypt with Step CA trust
-- `step-ca/step-ca-trust` - Step CA with trust configuration
 
 ## 🔧 Environment Variables
 
@@ -162,27 +111,23 @@ OpenObserve uses built-in authentication with configurable root user credentials
 
 ## 🛠️ Development
 
-### Adding New Environments
+### Adding New Configurations
 
-1. Create directory in `components/environments/` with `docker-compose.yml` and optional `.env.example` file
-2. Run `./build.sh` to generate new combinations
-
-### Adding New Extensions
-
-1. Create directory in `components/extensions/` with `docker-compose.yml` and optional `.env.example` file
-2. Run `./build.sh` to generate new combinations with all environments
+1. Add new environment or extension components in `components/`
+2. Update [`stackbuilder.toml`](stackbuilder.toml) configuration
+3. Run `sb build` to regenerate all configurations
 
 ### Modifying Existing Components
 
-1. Edit the component files in `components/`
-2. Run `./build.sh` to regenerate configurations
+1. Edit source files in `components/`
+2. Run `sb build` to regenerate configurations
 3. The `build/` directory will be completely recreated
 
 ## 🆘 Troubleshooting
 
 **Build Issues:**
 
-- Ensure `yq` is installed: <https://github.com/mikefarah/yq#install>
+- Ensure stackbuilder is installed: <https://github.com/zyrakq/stackbuilder>
 - Check component file syntax
 - Verify all required files exist
 
@@ -204,22 +149,3 @@ OpenObserve uses built-in authentication with configurable root user credentials
 - Environment variables in generated files use `$VARIABLE_NAME` format for proper interpolation
 - Each generated configuration includes a complete `docker-compose.yml` and `.env.example`
 - OpenObserve data is persisted in named Docker volumes
-
-## 🔄 Configuration Management
-
-The build system automatically:
-
-- Merges base and environment configurations
-- Copies additional files and configurations
-- Generates complete deployment configurations
-- Preserves user `.env` files during rebuilds
-
-**Build approach:**
-
-```bash
-./build.sh
-cd build/forwarding/base/
-cp .env.example .env
-# Edit .env with your values
-docker-compose up -d
-```
