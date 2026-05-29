@@ -1,7 +1,7 @@
 services:
   openobserve:
     container_name: openobserve
-    image: ${OPENOBSERVE_DOCKER_IMAGE:-public.ecr.aws/zinclabs/openobserve:latest}
+    image: ${IMAGE:-public.ecr.aws/zinclabs/openobserve:latest}
     restart: unless-stopped
     environment:
       ZO_ROOT_USER_EMAIL: ${ZO_ROOT_USER_EMAIL}
@@ -10,6 +10,18 @@ services:
       VIRTUAL_HOST: ${VIRTUAL_HOST}
       LETSENCRYPT_HOST: ${LETSENCRYPT_HOST}
       LETSENCRYPT_EMAIL: ${LETSENCRYPT_EMAIL}
+      O2_DEX_ENABLED: ${O2_DEX_ENABLED:-true}
+      O2_DEX_NATIVE_LOGIN_ENABLED: ${O2_DEX_NATIVE_LOGIN_ENABLED:-false}
+      O2_DEX_BASE_URL: ${O2_DEX_BASE_URL}
+      O2_DEX_CLIENT_ID: ${O2_DEX_CLIENT_ID:-openobserve}
+      O2_DEX_CLIENT_SECRET: ${O2_DEX_CLIENT_SECRET}
+      O2_DEX_REDIRECT_URL: ${O2_DEX_REDIRECT_URL}
+      O2_CALLBACK_URL: ${O2_CALLBACK_URL}
+      O2_DEX_SCOPES: ${O2_DEX_SCOPES}
+      O2_DEX_GROUP_ATTRIBUTE: ${O2_DEX_GROUP_ATTRIBUTE}
+      O2_DEX_ROLE_ATTRIBUTE: ${O2_DEX_ROLE_ATTRIBUTE}
+      O2_DEX_DEFAULT_ORG: ${O2_DEX_DEFAULT_ORG:-default}
+      O2_DEX_DEFAULT_ROLE: ${O2_DEX_DEFAULT_ROLE:-admin}
       STEP_CA_TRUST: ${STEP_CA_TRUST:-true}
       STEP_CA_TRUST_RESTART: ${STEP_CA_TRUST_RESTART:-true}
     logging:

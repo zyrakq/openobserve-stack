@@ -3,25 +3,24 @@ environments_path = "./environments"
 extensions_dirs = ["extensions"]
 
 [build]
-skip_base_generation = true
-extensions = ["blank", "step-ca-trust"]
 env_file_patterns = [".env", ".env.amocrm"]
+extensions = ["dex", "oidc", "step-ca-trust"]
 
 [build.combos]
-base = ["blank"]
+dex-trust = ["dex", "step-ca-trust"]
+oidc-trust = ["oidc", "step-ca-trust"]
 
 [build.environments]
-available = ["devcontainer", "forwarding", "letsencrypt", "step-ca"]
-
-[build.environments.devcontainer]
-combos = ["base"]
+available = ["forwarding", "letsencrypt", "step-ca"]
 
 [build.environments.forwarding]
-combos = ["base"]
+extensions = ["dex", "oidc"]
+combos = []
 
 [build.environments.letsencrypt]
-combos = ["base"]
+extensions = ["dex", "oidc"]
+combos = []
 
 [build.environments.step-ca]
-skip_base_generation = false
-extensions = ["step-ca-trust"]
+extensions = []
+combos = ["oidc-trust","dex-trust"]

@@ -1,7 +1,7 @@
 services:
   openobserve:
     container_name: openobserve
-    image: ${OPENOBSERVE_DOCKER_IMAGE:-public.ecr.aws/zinclabs/openobserve:latest}
+    image: ${IMAGE:-public.ecr.aws/zinclabs/openobserve:latest}
     restart: unless-stopped
     environment:
       ZO_ROOT_USER_EMAIL: ${ZO_ROOT_USER_EMAIL}
