@@ -4,7 +4,7 @@ extensions_dirs = ["extensions"]
 
 [build]
 env_file_patterns = [".env", ".env.amocrm"]
-extensions = ["dex", "oidc", "step-ca-trust"]
+extensions = ["s3-storage", "dex", "oidc", "step-ca-trust"]
 
 [build.combos]
 dex-trust = ["dex", "step-ca-trust"]
@@ -14,13 +14,13 @@ oidc-trust = ["oidc", "step-ca-trust"]
 available = ["forwarding", "letsencrypt", "step-ca"]
 
 [build.environments.forwarding]
-extensions = ["dex", "oidc"]
+extensions = ["s3-storage"]
 combos = []
 
 [build.environments.letsencrypt]
-extensions = ["dex", "oidc"]
+extensions = ["s3-storage"]
 combos = []
 
 [build.environments.step-ca]
-extensions = []
+extensions = ["s3-storage"]
 combos = ["oidc-trust","dex-trust"]

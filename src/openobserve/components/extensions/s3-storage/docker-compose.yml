@@ -1,0 +1,11 @@
+services:
+  openobserve:
+    environment:
+      ZO_LOCAL_MODE_STORAGE: ${ZO_LOCAL_MODE_STORAGE:-s3}
+      ZO_S3_PROVIDER: ${ZO_S3_PROVIDER:-minio}
+      ZO_S3_BUCKET_NAME: ${ZO_S3_BUCKET_NAME:-openobserve}
+      ZO_S3_REGION_NAME: ${ZO_S3_REGION_NAME:-us-west-1}
+      ZO_S3_SERVER_URL: ${ZO_S3_SERVER_URL}
+      ZO_S3_ACCESS_KEY: ${ZO_S3_ACCESS_KEY}
+      ZO_S3_SECRET_KEY: ${ZO_S3_SECRET_KEY}
+      

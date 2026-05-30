@@ -10,18 +10,13 @@ services:
       VIRTUAL_HOST: ${VIRTUAL_HOST}
       LETSENCRYPT_HOST: ${LETSENCRYPT_HOST}
       LETSENCRYPT_EMAIL: ${LETSENCRYPT_EMAIL}
-      O2_DEX_ENABLED: ${O2_DEX_ENABLED:-true}
-      O2_DEX_NATIVE_LOGIN_ENABLED: ${O2_DEX_NATIVE_LOGIN_ENABLED:-false}
-      O2_DEX_BASE_URL: ${O2_DEX_BASE_URL}
-      O2_DEX_CLIENT_ID: ${O2_DEX_CLIENT_ID:-openobserve}
-      O2_DEX_CLIENT_SECRET: ${O2_DEX_CLIENT_SECRET}
-      O2_DEX_REDIRECT_URL: ${O2_DEX_REDIRECT_URL}
-      O2_CALLBACK_URL: ${O2_CALLBACK_URL}
-      O2_DEX_SCOPES: ${O2_DEX_SCOPES}
-      O2_DEX_GROUP_ATTRIBUTE: ${O2_DEX_GROUP_ATTRIBUTE}
-      O2_DEX_ROLE_ATTRIBUTE: ${O2_DEX_ROLE_ATTRIBUTE}
-      O2_DEX_DEFAULT_ORG: ${O2_DEX_DEFAULT_ORG:-default}
-      O2_DEX_DEFAULT_ROLE: ${O2_DEX_DEFAULT_ROLE:-admin}
+      ZO_LOCAL_MODE_STORAGE: ${ZO_LOCAL_MODE_STORAGE:-s3}
+      ZO_S3_PROVIDER: ${ZO_S3_PROVIDER:-minio}
+      ZO_S3_BUCKET_NAME: ${ZO_S3_BUCKET_NAME:-openobserve}
+      ZO_S3_REGION_NAME: ${ZO_S3_REGION_NAME:-us-west-1}
+      ZO_S3_SERVER_URL: ${ZO_S3_SERVER_URL}
+      ZO_S3_ACCESS_KEY: ${ZO_S3_ACCESS_KEY}
+      ZO_S3_SECRET_KEY: ${ZO_S3_SECRET_KEY}
     logging:
       driver: "json-file"
       options:
@@ -30,10 +25,10 @@ services:
     volumes:
       - openobserve-data:/data
     networks:
-      - letsencrypt-network
+      - step-ca-network
 volumes:
   openobserve-data:
     name: openobserve-data
 networks:
-  letsencrypt-network:
+  step-ca-network:
     external: true
