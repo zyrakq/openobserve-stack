@@ -1,0 +1,12 @@
+services:
+  openobserve:
+    environment:
+      ZO_SMTP_ENABLED: ${ZO_SMTP_ENABLED:-true}
+      ZO_SMTP_ENCRYPTION: ${ZO_SMTP_ENCRYPTION:-starttls}
+      ZO_SMTP_PORT: ${ZO_SMTP_PORT:-587}
+      ZO_SMTP_HOST: ${ZO_SMTP_HOST}
+      ZO_SMTP_FROM_EMAIL: ${ZO_SMTP_FROM_EMAIL}
+      ZO_SMTP_REPLY_TO: ${ZO_SMTP_REPLY_TO:-}
+      ZO_SMTP_USER_NAME: ${ZO_SMTP_USER_NAME}
+      ZO_SMTP_PASSWORD: ${ZO_SMTP_PASSWORD}
+      
