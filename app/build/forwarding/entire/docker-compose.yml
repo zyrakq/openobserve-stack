@@ -12,13 +12,10 @@ services:
     environment:
       ZO_ROOT_USER_EMAIL: ${ZO_ROOT_USER_EMAIL}
       ZO_ROOT_USER_PASSWORD: ${ZO_ROOT_USER_PASSWORD}
-      VIRTUAL_PORT: ${VIRTUAL_PORT:-5080}
-      VIRTUAL_HOST: ${VIRTUAL_HOST}
-      LETSENCRYPT_HOST: ${LETSENCRYPT_HOST}
-      LETSENCRYPT_EMAIL: ${LETSENCRYPT_EMAIL}
       ZO_LOCAL_MODE_STORAGE: ${ZO_LOCAL_MODE_STORAGE:-s3}
       ZO_S3_PROVIDER: ${ZO_S3_PROVIDER:-minio}
       ZO_S3_BUCKET_NAME: ${ZO_S3_BUCKET_NAME:-openobserve}
+      ZO_S3_BUCKET_PREFIX: ${ZO_S3_BUCKET_PREFIX:-}
       ZO_S3_REGION_NAME: ${ZO_S3_REGION_NAME:-us-west-1}
       ZO_S3_SERVER_URL: ${ZO_S3_SERVER_URL}
       ZO_S3_ACCESS_KEY: ${ZO_S3_ACCESS_KEY}
@@ -31,16 +28,11 @@ services:
       ZO_SMTP_REPLY_TO: ${ZO_SMTP_REPLY_TO:-}
       ZO_SMTP_USER_NAME: ${ZO_SMTP_USER_NAME}
       ZO_SMTP_PASSWORD: ${ZO_SMTP_PASSWORD}
-      STEP_CA_TRUST: ${STEP_CA_TRUST:-true}
-      STEP_CA_TRUST_RESTART: ${STEP_CA_TRUST_RESTART:-true}
     logging: *default-logging
     volumes:
       - openobserve-data:/data
-    networks:
-      - step-ca-network
+    ports:
+      - "5080:5080"
 volumes:
   openobserve-data:
     name: openobserve-data
-networks:
-  step-ca-network:
-    external: true

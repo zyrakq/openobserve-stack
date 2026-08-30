@@ -6,22 +6,22 @@ Complete Docker-based OpenObserve deployment with SSL certificate management for
 
 ### 🔐 SSL Automation
 
-#### [🔒 Let's Encrypt Manager](src/ssl-automation/letsencrypt-manager)
+#### [🔒 Let's Encrypt Manager](modules/ssl-automation/letsencrypt-manager)
 
 Automatic SSL certificate management from Let's Encrypt for production deployments. Provides seamless HTTPS integration for Docker containers using nginx-proxy and acme-companion.
-[Learn more about Let's Encrypt Manager configuration](src/ssl-automation/letsencrypt-manager/README.md).
+[Learn more about Let's Encrypt Manager configuration](modules/ssl-automation/letsencrypt-manager/README.md).
 
-#### [🏠 Step CA Manager](src/ssl-automation/step-ca-manager)
+#### [🏠 Step CA Manager](modules/ssl-automation/step-ca-manager)
 
 Local domain stack with trusted self-signed certificates for virtual network deployments. Includes private CA management and local DNS resolution for development environments.
-[Learn more about Step CA Manager configuration](src/ssl-automation/step-ca-manager/README.md).
+[Learn more about Step CA Manager configuration](modules/ssl-automation/step-ca-manager/README.md).
 
 ### 📊 Observability Services
 
-#### [📈 OpenObserve](src/openobserve)
+#### [📈 OpenObserve](app)
 
 Cloud-native observability platform providing logs, metrics, and traces in a single unified interface. Includes modular Docker Compose configuration system with support for multiple environments and simplified configuration.
-[Learn more about OpenObserve configuration](src/openobserve/README.md).
+[Learn more about OpenObserve configuration](app/README.md).
 
 ## 🚀 Quick Start
 
@@ -74,7 +74,7 @@ All services use modular Docker Compose configurations with:
 
 ```bash
 # OpenObserve with port forwarding
-cd src/openobserve/build/forwarding/base/
+cd app/build/forwarding/base/
 docker-compose up -d
 ```
 
@@ -82,7 +82,7 @@ docker-compose up -d
 
 ```bash
 # OpenObserve with Let's Encrypt SSL
-cd src/openobserve/build/letsencrypt/base/
+cd app/build/letsencrypt/base/
 docker-compose up -d
 ```
 
@@ -90,7 +90,7 @@ docker-compose up -d
 
 ```bash
 # OpenObserve in DevContainer
-cd src/openobserve/build/devcontainer/base/
+cd app/build/devcontainer/base/
 docker-compose up -d
 ```
 
@@ -121,8 +121,8 @@ docker logs letsencrypt-manager  # or step-ca-manager
 
 ## 📚 Documentation
 
-- [OpenObserve Configuration](src/openobserve/README.md)
-- [SSL Automation](src/ssl-automation/)
+- [OpenObserve Configuration](app/README.md)
+- [SSL Automation](modules/ssl-automation/)
 
 ## 🤝 Contributing
 
